@@ -303,7 +303,7 @@ function list(){
 var BOTS=[['Айдана','🦄',.82],['Нұрлан','🦁',.7],['Арман','🐯',.6],['Дана','🐼',.9],['Ербол','🐸',.5],['Томирис','🦉',.76]];
 function cloud(){return window.NETQUIZ&&NETQUIZ.url&&NETQUIZ.key}
 function sb(path,opt){opt=opt||{};opt.headers=Object.assign({apikey:NETQUIZ.key,Authorization:'Bearer '+NETQUIZ.key,'Content-Type':'application/json'},opt.headers||{});
- return fetch(NETQUIZ.url+'/rest/v1/'+path,opt).then(function(r){if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()})}
+ return fetch(NETQUIZ.url+'/rest/v1/'+path,opt).then(function(r){if(!r.ok)throw new Error(r.status);return r.text().then(function(t){return t?JSON.parse(t):null})})}
 function me(){var p={};try{p=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
  if(!p.id)p.id=Math.random().toString(36).slice(2,10);if(!p.av)p.av=AVS[Math.floor(Math.random()*AVS.length)];return p}
 function saveMe(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}}
