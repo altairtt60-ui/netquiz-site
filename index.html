@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Желі тест тренажері</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Ойын тренажері: тыныш көгілдір қағаз, бес түсті жауап батырмасы, ұпай мен кесте басты рөлде */
+:root{--paper:#f1f4f8;--card:#fff;--ink:#14202c;--mute:#586573;--line:#d8dee6;--acc:#0b6e6e;--accink:#fff;--good:#17703f;--goodbg:#def3e6;--bad:#a8231b;--badbg:#fae3e0;--warn:#8f5200;--warnbg:#fdf0d6;
+--c0:#d6334a;--c1:#1f6fd1;--c2:#f0b323;--c3:#2e9e45;--c4:#8b55c9;
+--fd:'Rubik','PT Sans',system-ui,sans-serif;--fb:'PT Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0f161d;--card:#18222c;--ink:#e6edf3;--mute:#98a6b3;--line:#2b3947;--acc:#46c2b8;--accink:#06201e;--good:#6fd09a;--goodbg:#143323;--bad:#ff8f86;--badbg:#3a1815;--warn:#f0b35a;--warnbg:#3a2a0e}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0f161d;--card:#18222c;--ink:#e6edf3;--mute:#98a6b3;--line:#2b3947;--acc:#46c2b8;--accink:#06201e;--good:#6fd09a;--goodbg:#143323;--bad:#ff8f86;--badbg:#3a1815;--warn:#f0b35a;--warnbg:#3a2a0e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 var(--fb);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<style>
+main{max-width:720px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:var(--fd);text-wrap:balance;margin:0}
+h1{font-size:26px;line-height:1.15}
+h2{font-size:20px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 16px;min-height:46px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
+button.ghost{background:none}
+button:disabled{opacity:.5;cursor:default}
+select,input[type=search],input[type=text]{font:inherit;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mode{text-align:left;display:flex;flex-direction:column;gap:2px;padding:14px}
+.mode b{font-family:var(--fd);font-size:17px}
+.mode span{color:var(--mute);font-size:14px;line-height:1.3}
+.mode.big{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.mode.big span{color:inherit;opacity:.85}
+.mode.game{grid-column:1/-1;border:0;color:#fff;background:linear-gradient(100deg,var(--c0),var(--c4) 55%,var(--c1))}
+.mode.game span{color:#fff;opacity:.9}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tile{padding:12px;text-align:center}
+.tile b{display:block;font:700 26px/1.1 var(--fd);font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--mute)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.b-l{background:var(--good)}.b-p{background:var(--warn)}
+.tp{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;width:100%;text-align:left;background:none;border-width:0 0 1px;border-radius:0;min-height:0}
+.tp .bar{grid-column:1/-1}
+.tp small{color:var(--mute);font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.top .bar{flex:1}
+.top small{font-variant-numeric:tabular-nums;color:var(--mute)}
+.q{font:500 20px/1.35 var(--fd);margin:0 0 14px;text-wrap:pretty}
+.tag{display:inline-block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;text-align:left;align-items:flex-start;padding:13px 14px;line-height:1.4;border:0;color:#fff;background:var(--c);position:relative;transition:transform .12s,opacity .2s,filter .2s}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt[data-c="0"]{--c:var(--c0)}.opt[data-c="1"]{--c:var(--c1)}.opt[data-c="2"]{--c:var(--c2);color:#2a1d00}.opt[data-c="3"]{--c:var(--c3)}.opt[data-c="4"]{--c:var(--c4)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:700 15px var(--fd)}
+.opt[data-c="2"] .k{background:rgba(0,0,0,.14)}
+.opt.sel{outline:3px solid var(--ink);outline-offset:2px}
+.opt.dim{opacity:.28;filter:saturate(.4)}
+.opt.ok{animation:pop .5s}
+.opt.ok::after{content:'✓';position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 24px var(--fd)}
+.opt.no{animation:shake .4s}
+.opt.no::after{content:'✗';position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 24px var(--fd)}
+.opt.pulse{animation:pop 1s ease-in-out infinite}
+.opt:disabled:not(.dim):not(.ok):not(.no){opacity:1}
+@keyframes pop{40%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--ink);border-left:4px solid var(--warn)}
+.ans{padding:14px;border-radius:12px;background:var(--goodbg);border-left:4px solid var(--good);margin-top:12px}
+.act{margin-top:16px;display:flex;gap:10px}.act button{flex:1}
+.score{font:700 54px/1 var(--fd);margin:6px 0}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .a{color:var(--good);margin-top:4px}
+.item .w{color:var(--bad);margin-top:4px}
+.chip{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--mute);white-space:nowrap}
+.chip.l{background:var(--goodbg);color:var(--good)}.chip.p{background:var(--warnbg);color:var(--warn)}
+.foot{margin:26px 0 8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lbl{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+#snd{position:fixed;top:10px;right:10px;z-index:9;min-height:40px;padding:6px 12px;border-radius:99px;font-size:18px}
+/* ойын */
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.av{font-size:28px;line-height:1}
+.gs{font:700 22px/1 var(--fd);font-variant-numeric:tabular-nums}
+.gh .grow{flex:1;min-width:0}
+.gh small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fire{font:700 15px var(--fd);padding:4px 10px;border-radius:99px;background:var(--warnbg);color:var(--warn);white-space:nowrap}
+.tm{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.tm i{display:block;height:100%;width:100%;background:var(--c3);transform-origin:left;transition:background .3s}
+.tm.low i{background:var(--c0)}
+.pw{display:flex;gap:8px;margin-bottom:10px}
+.pw button{flex:1;padding:8px 6px;min-height:44px;font-size:14px;line-height:1.2}
+.pw button.on{background:var(--warnbg);border-color:var(--warn)}
+.gold{background:linear-gradient(100deg,#f5c542,#e98a15);color:#2a1d00;border-radius:8px;padding:2px 10px;font:700 13px var(--fd);display:inline-block;margin-bottom:8px}
+.pts{position:fixed;left:50%;top:38%;transform:translate(-50%,0);font:700 44px var(--fd);pointer-events:none;animation:up 1.3s forwards;text-shadow:0 2px 12px rgba(0,0,0,.35);z-index:8;text-align:center}
+.pts.g{color:#42d66b}.pts.r{color:#ff6f61}
+.pts small{display:block;font-size:17px;color:var(--ink);text-shadow:none;background:var(--card);border-radius:99px;padding:2px 12px;margin-top:4px}
+@keyframes up{0%{opacity:0;transform:translate(-50%,20px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.avs button{font-size:26px;padding:6px;min-height:48px}
+.avs button.sel{border:2px solid var(--acc);background:var(--goodbg)}
+.lb{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:30px 34px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.lr.me{border-color:var(--acc);background:var(--goodbg)}
+.lr b{font-variant-numeric:tabular-nums}
+.lr .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin:14px 0}
+.pod div{text-align:center}
+.pod .st{border-radius:10px 10px 0 0;display:grid;place-items:center;color:#fff;font:700 28px var(--fd)}
+.pod .p1 .st{height:110px;background:var(--c2);color:#2a1d00}.pod .p2 .st{height:80px;background:var(--c1)}.pod .p3 .st{height:60px;background:var(--c3)}
+.pod .nm{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.code{font:700 34px/1 var(--fd);letter-spacing:.14em;background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:10px 14px;display:inline-block}
+@media (max-width:420px){.modes{grid-template-columns:1fr}.tiles{gap:6px}.tile b{font-size:22px}.avs{grid-template-columns:repeat(4,1fr)}}
+</style>
+<button id="snd" aria-label="Дыбыс">🔊</button>
+<main id="app"><p class="sub">Жүктелуде…</p></main>
+<script>
+(function(){
+var TOPICS=["Компьютерлік желілерді құрудың негізгі принциптері","Желілік архитектуралар","Жергілікті желі технологиялары","Компьютерлік желілердің аппараттық компоненттері","Желілік модельдер","Жүйелер ұғымы","Есептеуіш машиналарды құру және жұмыс істеу негіздері","Компьютерлерді қолдану салалары бойынша жіктеу","Хаттамалар","TCP/IP негізгі ұғымдары","Желілердегі адрестеу","Желіаралық өзара әрекеттесу","Пакеттерді коммутациялайтын глобалды компьютерлік желілер","Ақпараттық ресурстар. Интернет және қолданбалы деңгей хаттамалары","Операциялық жүйелерде TCP/IP хаттамасының параметрлерін орнату және баптау"];
+var KEY='netquiz_v1',SKEY='netquiz_scope',PKEY='netquiz_player',MKEY='netquiz_mute';
+var TTS=null,tm,Q=[],S={},scope='all',app=document.getElementById('app'),LET='ABCDE',SHP=['▲','◆','●','■','★'],st=null,G=null,muted=false;
+var AVS=['🦊','🐼','🦁','🐯','🐸','🐵','🦄','🐙','🦉','🐧','🐢','🐬'];
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+try{scope=localStorage.getItem(SKEY)||'all'}catch(e){}
+try{muted=localStorage.getItem(MKEY)==='1'}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+/* кездейсоқ сан: бір код = бір сұрақ жиыны (барлық оқушыда бірдей) */
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function sshuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var DAY=864e5,INT=[0,0,10*6e4,DAY,3*DAY,7*DAY];
+function rec(id,ok){var s=S[id]||(S[id]={b:0,n:0,w:0,t:0});s.n++;
+ if(ok){s.b=s.b===0?2:Math.min(5,s.b+1)}else{s.b=1;s.w++}
+ s.t=Date.now()+INT[s.b];save()}
+function learned(id){return S[id]&&S[id].b>=4}
+function inScopeOf(q,sc){if(sc==='all')return true;if(sc[0]==='p')return q.p===+sc.slice(1);return q.t===+sc.slice(1)}
+function inScope(q){return inScopeOf(q,scope)}
+function pool(){return Q.filter(inScope)}
+function scopeLabel(sc){if(sc==='all')return 'Барлық сұрақ';if(sc[0]==='p')return sc.slice(1)+'-бөлім';var n=+sc.slice(1);return n+'-тақырып. '+TOPICS[n-1]}
+function scopeName(){return scope==='all'?'Барлық 375 сұрақ':scopeLabel(scope)}
+function setScope(v){scope=v;try{localStorage.setItem(SKEY,v)}catch(e){}}
+function optBtn(k,text){return '<button class="opt" data-k="'+k+'" data-c="'+k+'"><span class="k">'+SHP[k]+'</span><span>'+esc(text)+'</span></button>'}
+
+/* ---------- дыбыс (WebAudio, файлсыз) ---------- */
+var AC;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(f,t0,d,type,vol){var a=ac();if(!a||muted)return;try{var o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t0;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol||.18,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.03)}catch(e){}}
+function seq(fs,step,d,type,vol){fs.forEach(function(f,i){tone(f,i*step,d,type,vol)})}
+var SFX={ok:function(){seq([660,880],.1,.18,'triangle')},no:function(){tone(190,0,.25,'sawtooth',.12);tone(140,.13,.3,'sawtooth',.12)},
+ tick:function(){tone(1100,0,.05,'square',.05)},streak:function(){seq([523,659,784,1047],.07,.16,'triangle')},
+ pow:function(){seq([880,1175,1568,2093],.06,.12,'sine',.14)},go:function(){seq([392,523,659],.09,.14,'triangle')},
+ win:function(){seq([523,659,784,659,784,1047],.12,.22,'triangle',.2)},time:function(){tone(260,0,.35,'square',.08)},click:function(){tone(520,0,.04,'sine',.1)}};
+var sndb=document.getElementById('snd');
+function sndUI(){sndb.textContent=muted?'🔇':'🔊'}
+sndb.onclick=function(){muted=!muted;try{localStorage.setItem(MKEY,muted?'1':'0')}catch(e){}sndUI();if(!muted)SFX.click()};sndUI();
+
+/* ---------- дауыспен оқу (Claude дауысы, бар болса) ---------- */
+function speakQ(q,ord){var t=q.q+'. '+ord.map(function(oi,k){return LET[k]+'. '+q.o[oi]}).join('. ');
+ TTS.speak(t,{language:'kk'}).catch(function(e){if(e&&e.code!=='busy'&&e.code!=='rate_limited'&&e.code!=='viewer_stopped')TTS.speak(t).catch(function(){})})}
+function spBtn(){return TTS?'<button class="ghost" id="sp" aria-label="Дауыспен оқу" style="padding:6px 12px;min-height:40px;float:right">🗣 Оқы</button>':''}
+function spBind(q,ord){var b=document.getElementById('sp');if(b)b.onclick=function(){speakQ(q,ord)}}
+
+/* ---------- басты бет ---------- */
+function stopAll(){clearTimeout(tm);if(G&&G.iv)clearInterval(G.iv);if(G&&G.poll)clearInterval(G.poll);G=null;st=null}
+function home(){
+ stopAll();var P=pool(),now=Date.now();
+ var L=P.filter(function(q){return learned(q.id)}).length;
+ var prog=P.filter(function(q){return S[q.id]&&!learned(q.id)}).length;
+ var due=P.filter(function(q){var s=S[q.id];return s&&s.t<=now}).length;
+ var mist=P.filter(function(q){var s=S[q.id];return s&&s.w>0&&s.b<4}).length;
+ var fresh=P.length-L-prog;
+ var h='<h1>Желі тест тренажері</h1><p class="sub">Ойна, ұпай жина, қатесін қайтала. Жаттау емес, есте қалдыру.</p>';
+ h+='<label class="lbl" for="sc">Не оқимыз</label><select id="sc"><option value="all">Барлық сұрақтар (375)</option>';
+ for(var p=1;p<=5;p++)h+='<option value="p'+p+'">'+p+'-бөлім (сұрақтар '+((p-1)*75+1)+'–'+p*75+')</option>';
+ for(var t=1;t<=15;t++)h+='<option value="t'+t+'">'+t+'-тақырып. '+esc(TOPICS[t-1])+'</option>';
+ h+='</select>';
+ h+='<div class="tiles"><div class="card tile"><b>'+L+'</b><span>үйренді</span></div><div class="card tile"><b>'+prog+'</b><span>үстінде</span></div><div class="card tile"><b>'+fresh+'</b><span>жаңа</span></div></div>';
+ h+='<div class="bar" style="margin-top:12px" role="img" aria-label="Үйренген '+L+' / '+P.length+'"><i class="b-l" style="width:'+(L/P.length*100)+'%"></i><i class="b-p" style="width:'+(prog/P.length*100)+'%"></i></div>';
+ h+='<div class="modes">'
+  +'<button class="mode game" data-m="game"><b>Сынып ойыны</b><span>Бөлім бойынша 75 сұрақ, бонустар, сынып кестесі</span></button>'
+  +'<button class="mode big" data-m="learn"><b>Оқуды бастау</b><span>75 сұраққа дейін: алдымен қателер мен қайталау, сосын жаңалары'+(due?' · қайталауға '+due+' сұрақ дайын':'')+'</span></button>'
+  +'<button class="mode" data-m="flash"><b>Карточкалар</b><span>Жауабын өзің айт, сосын тексер</span></button>'
+  +'<button class="mode" data-m="exam"><b>Емтихан</b><span>Нұсқасыз кері байланыс, соңында баға</span></button>'
+  +'<button class="mode" data-m="mist"'+(mist?'':' disabled')+'><b>Қателермен жұмыс</b><span>'+mist+' сұрақ</span></button>'
+  +'<button class="mode" data-m="list"><b>Барлық жауаптар</b><span>Іздеу және оқып шығу</span></button></div>';
+ h+='<h2>Тақырыптар бойынша</h2>';
+ for(t=1;t<=15;t++){var tq=Q.filter(function(q){return q.t===t}),tl=tq.filter(function(q){return learned(q.id)}).length,tp=tq.filter(function(q){return S[q.id]&&!learned(q.id)}).length;
+  h+='<button class="tp" data-t="'+t+'"><span>'+t+'. '+esc(TOPICS[t-1])+'</span><small>'+tl+'/'+tq.length+'</small><span class="bar"><i class="b-l" style="width:'+tl/tq.length*100+'%"></i><i class="b-p" style="width:'+tp/tq.length*100+'%"></i></span></button>'}
+ h+='<div class="foot"><small class="sub">Прогресс осы браузерде сақталады.</small><button class="ghost" id="rs">Прогресті өшіру</button></div>';
+ app.innerHTML=h;
+ var sc=document.getElementById('sc');sc.value=scope;sc.onchange=function(){setScope(sc.value);home()};
+ app.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){SFX.click();start(b.dataset.m)}});
+ app.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){setScope('t'+b.dataset.t);home();window.scrollTo(0,0)}});
+ var rs=document.getElementById('rs');rs.onclick=function(){if(rs.dataset.s){S={};save();home()}else{rs.dataset.s=1;rs.textContent='Растау: барлық прогресс жойылады'}};
+}
+
+/* ---------- оқу сессиясы ---------- */
+function start(m){
+ var P=pool(),now=Date.now(),ids;
+ if(m==='game')return lobby();
+ if(m==='list')return list();
+ if(m==='exam')return examSetup();
+ if(m==='mist'){ids=P.filter(function(q){var s=S[q.id];return s&&s.w>0&&s.b<4}).map(function(q){return q.id});ids=shuf(ids).slice(0,20)}
+ else{
+  var wrong=[],dueq=[],fresh=[];
+  P.forEach(function(q){var s=S[q.id];if(!s)fresh.push(q.id);else if(s.t<=now){(s.b===1?wrong:dueq).push(q.id)}});
+  ids=shuf(wrong).concat(shuf(dueq),fresh).slice(0,75);
+ }
+ if(!ids.length){app.innerHTML='<h1>Қазір қайталайтын жоқ</h1><p class="sub">Таңдалған бөлімде бәрі үйренілген немесе қайталау уақыты әлі келген жоқ. Басқа тақырыпты таңда немесе емтихан тапсыр.</p><div class="act"><button class="pri" id="bk">Басты бет</button></div>';document.getElementById('bk').onclick=home;return}
+ st={m:m==='flash'?'flash':'learn',queue:ids,i:0,first:{},ok:0,bad:0};
+ step();
+}
+function top(){return '<div class="top"><button class="ghost" id="x" aria-label="Шығу">←</button><div class="bar"><i class="b-l" style="width:'+st.i/st.queue.length*100+'%"></i></div><small>'+Math.min(st.i+1,st.queue.length)+'/'+st.queue.length+'</small></div>'}
+function step(){
+ if(st.i>=st.queue.length)return done();
+ var q=Q[st.queue[st.i]];st.cur=q;st.locked=false;st.fix=false;
+ if(st.m==='flash')return flash(q);
+ st.ord=shuf([0,1,2,3,4]);
+ var h=top()+'<div class="card">'+spBtn()+'<span class="tag">'+q.t+'-тақырып'+(st.first[q.id]===false?' · қайта':'')+'</span><p class="q">'+esc(q.q)+'</p><div class="opts">';
+ st.ord.forEach(function(oi,k){h+=optBtn(k,q.o[oi])});
+ h+='</div><div id="fb"></div></div>';
+ app.innerHTML=h;window.scrollTo(0,0);
+ document.getElementById('x').onclick=home;spBind(q,st.ord);
+ app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(+b.dataset.k)}});
+}
+function later(ms){clearTimeout(tm);var s0=st;tm=setTimeout(function(){if(st===s0){st.i++;step()}},ms)}
+function pick(k){
+ var q=st.cur,btns=app.querySelectorAll('.opt'),right=st.ord.indexOf(q.a),fb=document.getElementById('fb');
+ if(st.fix){if(k!==right)return;btns[k].classList.remove('pulse');btns[k].classList.add('ok');SFX.ok();st.fix=false;later(700);return}
+ if(st.locked)return;st.locked=true;
+ var ok=k===right;
+ if(st.first[q.id]===undefined){st.first[q.id]=ok;ok?st.ok++:st.bad++;rec(q.id,ok)}
+ btns.forEach(function(b,i){if(i!==k&&i!==right)b.classList.add('dim')});
+ if(ok){btns[k].classList.add('ok');SFX.ok();later(800)}
+ else{btns[k].classList.add('no');btns[k].disabled=true;btns[right].classList.add('pulse');SFX.no();
+  fb.innerHTML='<div class="note"><b>Дұрыс жауап: '+LET[right]+'.</b> Есте сақтау үшін оны өзің бас.</div>';
+  btns.forEach(function(b,i){if(i!==right)b.disabled=true});st.fix=true;
+  var at=Math.min(st.i+4,st.queue.length);st.queue.splice(at,0,q.id)}
+}
+function flash(q){
+ var h=top()+'<div class="card"><span class="tag">'+q.t+'-тақырып'+(st.first[q.id]===false?' · қайта':'')+'</span><p class="q">'+esc(q.q)+'</p><p class="sub">Жауабын ойша немесе дауыстап айт, сосын тексер.</p><div id="fb"></div><div class="act"><button class="pri" id="sh">Жауапты көрсет</button></div></div>';
+ app.innerHTML=h;window.scrollTo(0,0);document.getElementById('x').onclick=home;
+ document.getElementById('sh').onclick=function(){
+  document.getElementById('fb').innerHTML='<div class="ans">'+esc(q.o[q.a])+'</div>';
+  var a=document.querySelector('.act');a.innerHTML='<button id="no">Білмедім</button><button class="pri" id="yes">Білдім</button>';
+  function ans(ok){ok?SFX.ok():SFX.no();if(st.first[q.id]===undefined){st.first[q.id]=ok;ok?st.ok++:st.bad++;rec(q.id,ok)}
+   if(!ok){st.queue.splice(Math.min(st.i+4,st.queue.length),0,q.id)}st.i++;step()}
+  document.getElementById('no').onclick=function(){ans(false)};document.getElementById('yes').onclick=function(){ans(true)}}
+}
+function done(){
+ var n=st.ok+st.bad,pc=n?Math.round(st.ok/n*100):0;SFX.win();
+ var P=pool(),L=P.filter(function(q){return learned(q.id)}).length;
+ app.innerHTML='<h1>Сессия аяқталды</h1><div class="card" style="margin-top:14px"><div class="score">'+st.ok+' / '+n+'</div><p class="sub">Бірінші ретте дұрыс: '+pc+'%. Қателерің қайта шықты, олар кейін қайталанады.</p><div class="bar" style="margin-top:12px"><i class="b-l" style="width:'+(L/P.length*100)+'%"></i></div><p class="sub">'+scopeName()+': '+L+' / '+P.length+' үйренілді</p></div><div class="act"><button id="bk">Басты бет</button><button class="pri" id="ag">Тағы бір сессия</button></div>';
+ var m=st.m;document.getElementById('bk').onclick=home;document.getElementById('ag').onclick=function(){start(m)};
+}
+
+/* ---------- емтихан ---------- */
+function examSetup(){
+ var P=pool(),h='<div class="top"><button class="ghost" id="x" aria-label="Шығу">←</button><h2 style="margin:0">Емтихан</h2></div><div class="card"><p class="sub" style="margin-top:0">'+esc(scopeName())+'</p><label class="lbl" for="cn">Сұрақ саны</label><select id="cn">';
+ [10,25,50,75].forEach(function(c){if(c<=P.length)h+='<option>'+c+'</option>'});
+ if(P.length!==75)h+='<option value="'+P.length+'">Барлығы ('+P.length+')</option>';
+ h+='</select><p class="sub">Жауап бергенде дұрыс-бұрыс көрсетілмейді. Нәтиже соңында шығады, қателер қайталау тізіміне түседі.</p><div class="act"><button class="pri" id="go">Бастау</button></div></div>';
+ app.innerHTML=h;document.getElementById('x').onclick=home;
+ document.getElementById('go').onclick=function(){var c=+document.getElementById('cn').value;
+  st={m:'exam',queue:shuf(P.map(function(q){return q.id})).slice(0,c),i:0,ans:{},ords:{}};estep()};
+}
+function estep(){
+ if(st.i>=st.queue.length)return eresult();
+ var q=Q[st.queue[st.i]],ord=st.ords[q.id]||(st.ords[q.id]=shuf([0,1,2,3,4])),last=st.i===st.queue.length-1;
+ var h=top()+'<div class="card"><span class="tag">'+q.t+'-тақырып</span><p class="q">'+esc(q.q)+'</p><div class="opts">';
+ ord.forEach(function(oi,k){h+=optBtn(k,q.o[oi]).replace('class="opt"','class="opt'+(st.ans[q.id]===k?' sel':'')+'"')});
+ h+='</div><div class="act">'+(st.i?'<button id="pv">Артқа</button>':'')+(last?'<button class="pri" id="nx">Аяқтау</button>':'')+'</div></div>';
+ app.innerHTML=h;window.scrollTo(0,0);document.getElementById('x').onclick=home;
+ app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){SFX.click();st.ans[q.id]=+b.dataset.k;if(!last){st.i++;estep()}else estep()}});
+ var nx=document.getElementById('nx');if(nx)nx.onclick=function(){st.i++;estep()};
+ var pv=document.getElementById('pv');if(pv)pv.onclick=function(){st.i--;estep()};
+}
+function eresult(){
+ var ok=0,bad=[];st.queue.forEach(function(id){var q=Q[id],ord=st.ords[id],k=st.ans[id],good=k!==undefined&&ord[k]===q.a;rec(id,good);if(good)ok++;else bad.push(q)});
+ var n=st.queue.length,pc=Math.round(ok/n*100);SFX.win();
+ var h='<h1>Емтихан нәтижесі</h1><div class="card" style="margin-top:14px"><div class="score">'+pc+'%</div><p class="sub">'+ok+' дұрыс / '+n+' сұрақ</p></div>';
+ if(bad.length){h+='<h2>Қателер ('+bad.length+')</h2><div class="card">';bad.forEach(function(q){var k=st.ans[q.id],o=st.ords[q.id];
+  h+='<div class="item"><div>'+esc(q.q)+'</div>'+(k!==undefined?'<div class="w">Сенің жауабың: '+esc(q.o[o[k]])+'</div>':'<div class="w">Жауап берілмеді</div>')+'<div class="a">Дұрыс: '+esc(q.o[q.a])+'</div></div>'});h+='</div>'}
+ h+='<div class="act"><button class="pri" id="bk">Басты бет</button></div>';app.innerHTML=h;window.scrollTo(0,0);document.getElementById('bk').onclick=home;
+}
+function list(){
+ var P=pool();
+ app.innerHTML='<div class="top"><button class="ghost" id="x" aria-label="Шығу">←</button><h2 style="margin:0">Барлық жауаптар</h2></div><p class="sub" style="margin:0 0 10px">'+esc(scopeName())+'</p><input type="search" id="se" placeholder="Сөз бойынша іздеу" aria-label="Іздеу"><div class="card" style="margin-top:12px" id="ls"></div>';
+ document.getElementById('x').onclick=home;
+ function draw(){var f=document.getElementById('se').value.trim().toLowerCase(),h='';
+  P.forEach(function(q){if(f&&(q.q+' '+q.o[q.a]).toLowerCase().indexOf(f)<0)return;
+   var s=S[q.id],chip=learned(q.id)?'<span class="chip l">үйренді</span>':s?'<span class="chip p">үстінде</span>':'';
+   h+='<div class="item"><div><b>'+esc(q.q)+'</b> '+chip+'</div><div class="a">'+esc(q.o[q.a])+'</div></div>'});
+  document.getElementById('ls').innerHTML=h||'<p class="sub">Ештеңе табылмады.</p>'}
+ document.getElementById('se').oninput=draw;draw();
+}
+
+/* ================= СЫНЫП ОЙЫНЫ ================= */
+var BOTS=[['Айдана','🦄',.82],['Нұрлан','🦁',.7],['Арман','🐯',.6],['Дана','🐼',.9],['Ербол','🐸',.5],['Томирис','🦉',.76]];
+function cloud(){return window.NETQUIZ&&NETQUIZ.url&&NETQUIZ.key}
+function sb(path,opt){opt=opt||{};opt.headers=Object.assign({apikey:NETQUIZ.key,Authorization:'Bearer '+NETQUIZ.key,'Content-Type':'application/json'},opt.headers||{});
+ return fetch(NETQUIZ.url+'/rest/v1/'+path,opt).then(function(r){if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()})}
+function me(){var p={};try{p=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
+ if(!p.id)p.id=Math.random().toString(36).slice(2,10);if(!p.av)p.av=AVS[Math.floor(Math.random()*AVS.length)];return p}
+function saveMe(p){try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}}
+function newCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+
+function lobby(){
+ var p=me(),h='<div class="top"><button class="ghost" id="x" aria-label="Шығу">←</button><h2 style="margin:0">Сынып ойыны</h2></div>';
+ h+='<div class="card"><label class="lbl" style="margin-top:0" for="nm">Атың</label><input type="text" id="nm" maxlength="14" placeholder="Мысалы, Асхат" value="'+esc(p.name||'')+'">';
+ h+='<label class="lbl">Аватар</label><div class="avs" id="avs">'+AVS.map(function(a){return '<button data-a="'+a+'"'+(a===p.av?' class="sel"':'')+'>'+a+'</button>'}).join('')+'</div>';
+ h+='<label class="lbl" for="cd">Бөлме коды (мұғалім береді, бос қалдырсаң жаңа бөлме ашылады)</label><input type="text" id="cd" maxlength="6" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:.14em">';
+ h+='<div id="newopt"><label class="lbl" for="gs">Бөлім немесе тақырып (жаңа бөлме үшін)</label><select id="gs"><option value="all">Барлық сұрақтар</option>';
+ for(var i=1;i<=5;i++)h+='<option value="p'+i+'">'+i+'-бөлім</option>';for(i=1;i<=15;i++)h+='<option value="t'+i+'">'+i+'-тақырып. '+esc(TOPICS[i-1])+'</option>';
+ h+='</select><div class="row" style="margin-top:10px"><div style="flex:1;min-width:130px"><label class="lbl" style="margin-top:0" for="gn">Сұрақ саны</label><select id="gn"><option value="0" selected>Бөлімдегі барлығы</option><option>10</option><option>25</option><option>50</option><option>75</option></select></div><div style="flex:1;min-width:130px"><label class="lbl" style="margin-top:0" for="gt">Секунд / сұрақ</label><select id="gt"><option>15</option><option selected>20</option><option>30</option></select></div></div></div>';
+ h+='<p class="sub" style="margin-top:12px">'+(cloud()?'Сынып кестесі тікелей жаңарады.':'Кесте осы құрылғыда жұмыс істейді: сенімен бірге бот-қарсыластар ойнайды.')+'</p>';
+ h+='<div id="err" class="note" style="display:none"></div><div class="act"><button class="pri" id="go">Ойнау</button></div></div>';
+ app.innerHTML=h;
+ var av=p.av;document.getElementById('x').onclick=home;
+ document.getElementById('gs').value=scope;
+ app.querySelectorAll('#avs button').forEach(function(b){b.onclick=function(){av=b.dataset.a;SFX.click();app.querySelectorAll('#avs button').forEach(function(x){x.classList.toggle('sel',x===b)})}});
+ function err(m){var e=document.getElementById('err');e.style.display='block';e.textContent=m}
+ var cd=document.getElementById('cd');cd.oninput=function(){document.getElementById('newopt').style.display=cd.value.trim()?'none':''};
+ document.getElementById('go').onclick=function(){
+  var name=document.getElementById('nm').value.trim();if(!name)return err('Атыңды жаз.');
+  var code=cd.value.trim().toUpperCase(),creating=!code;if(creating)code=newCode();
+  var cfg={sc:document.getElementById('gs').value,n:+document.getElementById('gn').value,t:+document.getElementById('gt').value};
+  p.name=name;p.av=av;saveMe(p);SFX.go();ac();
+  var btn=document.getElementById('go');btn.disabled=true;
+  if(!cloud())return begin(p,code,cfg,creating);
+  if(creating)sb('players?on_conflict=room,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{room:code,id:'_cfg',name:JSON.stringify(cfg),av:'',score:0,correct:0,answered:0,streak:0}])})
+   .then(function(){begin(p,code,cfg,true)}).catch(function(){btn.disabled=false;err('Байланыс жоқ. Интернетті тексер.')});
+  else sb('players?room=eq.'+code+'&id=eq._cfg&select=name').then(function(r){
+    if(!r||!r.length){btn.disabled=false;return err('Мұндай бөлме жоқ. Кодты тексер.')}
+    begin(p,code,JSON.parse(r[0].name),false)}).catch(function(){btn.disabled=false;err('Байланыс жоқ. Интернетті тексер.')});
+ };
+}
+function begin(p,code,cfg,creating){
+ var pl=Q.filter(function(q){return inScopeOf(q,cfg.sc)}).map(function(q){return q.id});
+ var ids=sshuf(pl,rng(hash(code+cfg.sc))).slice(0,cfg.n?Math.min(cfg.n,pl.length):pl.length);
+ G={me:p,code:code,cfg:cfg,ids:ids,i:0,score:0,streak:0,best:0,ok:0,ans:0,pow:{h:1,x:0,s:0},bonus:0,players:[],creating:creating,log:[]};
+ // бот-қарсыластар (желіге қосылмаған режимде)
+ if(!cloud()){G.bots=BOTS.map(function(b){var r=rng(hash(code+b[0])),sc=0,sk=0,arr=[];
+   ids.forEach(function(id,i){var ok=r()<b[2],f=.25+r()*.6;if(ok){sk++;sc+=Math.round((600+400*f)*(1+.1*Math.min(sk-1,5))*((i+1)%5===0?2:1))}else sk=0;arr.push(sc)});
+   return {name:b[0],av:b[1],arr:arr}})}
+ lobbyWait();
+}
+function lobbyWait(){
+ var h='<div class="top"><button class="ghost" id="x" aria-label="Шығу">←</button><h2 style="margin:0">Бөлме</h2></div><div class="card" style="text-align:center"><p class="sub" style="margin:0 0 8px">Бөлме коды</p><div class="code">'+esc(G.code)+'</div><p class="sub" style="margin-top:12px">'+esc(scopeLabel(G.cfg.sc))+' · '+G.ids.length+' сұрақ · '+G.cfg.t+' сек</p>'
+  +'<p class="sub">Сыныптастарыңа осы кодты айт. Барлығы бірдей сұрақтарды бірдей ретпен алады. Әр 5-сұрақ алтын: ұпай екі есе.</p><div id="who" class="badges" style="justify-content:center"></div><div class="act"><button class="pri" id="go">Бастау</button></div></div>';
+ app.innerHTML=h;document.getElementById('x').onclick=home;
+ var who=document.getElementById('who');
+ function ref(){pull(function(pl){who.innerHTML=pl.map(function(x){return '<span class="chip">'+x.av+' '+esc(x.name)+'</span>'}).join('')||'<span class="chip">Әзірге жалғызсың</span>'})}
+ ref();G.poll=setInterval(ref,3000);
+ document.getElementById('go').onclick=function(){clearInterval(G.poll);G.poll=null;SFX.go();gq()};
+}
+function pull(cb){
+ if(!cloud()){var arr=[{id:G.me.id,name:G.me.name,av:G.me.av,score:G.score,correct:G.ok,answered:G.ans,streak:G.streak,me:1}];
+  G.bots.forEach(function(b){var k=Math.min(G.ans,b.arr.length);arr.push({id:b.name,name:b.name,av:b.av,score:k?b.arr[k-1]:0,answered:k,bot:1})});
+  arr.sort(function(a,b){return b.score-a.score});return cb(arr)}
+ sb('players?room=eq.'+G.code+'&id=neq._cfg&select=id,name,av,score,correct,answered,streak&order=score.desc').then(function(r){r.forEach(function(x){if(x.id===G.me.id)x.me=1});cb(r)}).catch(function(){})
+}
+function push(){
+ if(!cloud())return;
+ sb('players?on_conflict=room,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{room:G.code,id:G.me.id,name:G.me.name,av:G.me.av,score:G.score,correct:G.ok,answered:G.ans,streak:G.streak}])}).catch(function(){})
+}
+function rankLine(){
+ if(!G.players.length)return '';
+ var i=G.players.findIndex(function(x){return x.me}),n=G.players.length;if(i<0)return '';
+ var gap=i>0?G.players[i-1].score-G.score:0;
+ return 'Орын '+(i+1)+'/'+n+(i>0?' · алдыңда '+gap:' · көшбасшысың')}
+function gq(){
+ if(G.i>=G.ids.length)return gend();
+ var q=Q[G.ids[G.i]],r=rng(hash(G.code+q.id)),ord=sshuf([0,1,2,3,4],r),gold=(G.i+1)%5===0;
+ G.q=q;G.ord=ord;G.locked=false;G.usedX=false;G.usedS=false;G.hid=[];G.gold=gold;G.t0=Date.now();G.limit=G.cfg.t*1000;G.ticked=-1;
+ var h='<div class="gh"><span class="av">'+G.me.av+'</span><div class="grow"><b>'+esc(G.me.name)+'</b><small id="rk">'+esc(rankLine())+'</small></div><span class="fire" id="fr" style="display:none"></span><span class="gs" id="gs">'+G.score+'</span></div>';
+ h+='<div class="tm" id="tm"><i id="tmi"></i></div>';
+ h+='<div class="pw" id="pw"><button data-p="h">🎯 50/50 <b id="ph"></b></button><button data-p="x">⚡ ×2 <b id="px"></b></button><button data-p="s">🛡 Қалқан <b id="ps"></b></button></div>';
+ h+='<div class="card">'+spBtn()+'<span class="tag">'+(G.i+1)+' / '+G.ids.length+' · '+q.t+'-тақырып</span> '+(gold?'<span class="gold">★ Алтын сұрақ ×2</span>':'')+'<p class="q">'+esc(q.q)+'</p><div class="opts">';
+ ord.forEach(function(oi,k){h+=optBtn(k,q.o[oi])});h+='</div></div>';
+ app.innerHTML=h;window.scrollTo(0,0);spBind(q,ord);
+ app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){gans(+b.dataset.k)}});
+ app.querySelectorAll('#pw button').forEach(function(b){b.onclick=function(){usePow(b.dataset.p)}});
+ powUI();fireUI();
+ clearInterval(G.iv);G.iv=setInterval(gtick,100);
+ clearInterval(G.poll);var poll=function(){pull(function(pl){if(!G)return;G.players=pl;var e=document.getElementById('rk');if(e)e.textContent=rankLine()})};poll();G.poll=setInterval(poll,4000);
+}
+function powUI(){['h','x','s'].forEach(function(k){var b=document.querySelector('[data-p="'+k+'"]');if(!b)return;document.getElementById('p'+k).textContent=G.pow[k]?'×'+G.pow[k]:'';
+ b.disabled=G.locked||!G.pow[k]||(k==='h'&&G.hid.length)||(k==='x'&&G.usedX)||(k==='s'&&G.usedS);b.classList.toggle('on',(k==='x'&&G.usedX)||(k==='s'&&G.usedS))})}
+function fireUI(){var f=document.getElementById('fr');if(!f)return;f.style.display=G.streak>=2?'':'none';f.textContent='🔥 '+G.streak+' · ×'+(1+.1*Math.min(G.streak-1,5)).toFixed(1)}
+function usePow(k){
+ if(G.locked||!G.pow[k])return;SFX.pow();
+ if(k==='h'&&!G.hid.length){var right=G.ord.indexOf(G.q.a),w=shuf([0,1,2,3,4].filter(function(i){return i!==right})).slice(0,2);G.hid=w;G.pow.h--;
+  w.forEach(function(i){var b=app.querySelectorAll('.opt')[i];b.classList.add('dim');b.disabled=true})}
+ if(k==='x'&&!G.usedX){G.usedX=true;G.pow.x--}
+ if(k==='s'&&!G.usedS){G.usedS=true;G.pow.s--}
+ powUI()}
+function gtick(){
+ if(!G||G.locked)return;var el=Date.now()-G.t0,left=Math.max(0,G.limit-el),sec=Math.ceil(left/1000);
+ var i=document.getElementById('tmi');if(i)i.style.transform='scaleX('+left/G.limit+')';
+ var t=document.getElementById('tm');if(t)t.classList.toggle('low',left<5000);
+ if(sec<=5&&sec!==G.ticked&&sec>0){G.ticked=sec;SFX.tick()}
+ if(left<=0)gans(-1)}
+function gans(k){
+ if(G.locked)return;G.locked=true;clearInterval(G.iv);
+ var q=G.q,right=G.ord.indexOf(q.a),ok=k===right,left=Math.max(0,G.limit-(Date.now()-G.t0)),f=left/G.limit,pts=0,note='';
+ var btns=app.querySelectorAll('.opt');
+ btns.forEach(function(b,i){b.disabled=true;if(i!==k&&i!==right)b.classList.add('dim')});
+ G.ans++;rec(q.id,ok);
+ if(ok){G.ok++;G.streak++;if(G.streak>G.best)G.best=G.streak;
+  var mult=1+.1*Math.min(G.streak-1,5);pts=Math.round((600+400*f)*mult);
+  if(G.gold)pts*=2;if(G.usedX)pts*=2;
+  if(G.cfg.t*1000-left<3000){pts+=100;note='⚡ жылдам +100'}
+  G.score+=pts;btns[k].classList.add('ok');
+  if(G.streak%3===0){var kinds=['h','x','s'],g=kinds[Math.floor(Math.random()*3)];G.pow[g]++;note=(note?note+' · ':'')+'🎁 бонус: '+({h:'🎯 50/50',x:'⚡ ×2',s:'🛡 Қалқан'})[g];setTimeout(SFX.pow,350)}
+  G.streak>=3?SFX.streak():SFX.ok()}
+ else{btns[right].classList.add('ok');if(k>=0)btns[k].classList.add('no');
+  if(G.usedS){note='🛡 қалқан қатарды сақтады'}else{G.streak=0}
+  k<0?SFX.time():SFX.no()}
+ G.log.push({id:q.id,ok:ok});
+ var pop=$('<div class="pts '+(ok?'g':'r')+'">'+(ok?'+'+pts:(k<0?'Уақыт бітті':'0'))+(note?'<small>'+note+'</small>':'')+'</div>');document.body.appendChild(pop);setTimeout(function(){pop.remove()},1400);
+ var gs=document.getElementById('gs');if(gs)gs.textContent=G.score;fireUI();powUI();push();
+ var g0=G;setTimeout(function(){if(G===g0){G.i++;gq()}},ok?1500:2100);
+}
+function gend(){
+ clearInterval(G.iv);clearInterval(G.poll);push();SFX.win();
+ var g=G,acc=Math.round(g.ok/g.ids.length*100),bd=[];
+ if(g.ok===g.ids.length){g.score+=500;bd.push('💎 Мінсіз +500');push()}
+ if(g.best>=5)bd.push('🔥 '+g.best+' қатар');if(acc>=80)bd.push('🎯 Дәлдік '+acc+'%');if(g.pow.h+g.pow.x+g.pow.s>=3)bd.push('🎒 Бонусты үнемдеген');
+ var h='<h1>Ойын аяқталды</h1><div class="card" style="margin-top:14px"><div class="score">'+g.score+'</div><p class="sub">'+g.ok+' / '+g.ids.length+' дұрыс · ең ұзақ қатар '+g.best+'</p><div class="badges">'+bd.map(function(b){return '<span class="chip l">'+b+'</span>'}).join('')+'</div></div><div id="res"></div>';
+ h+='<div class="act"><button id="bk">Басты бет</button><button id="ms">Қателерді оқу</button><button class="pri" id="ag">Қайта ойнау</button></div>';
+ app.innerHTML=h;window.scrollTo(0,0);
+ document.getElementById('bk').onclick=home;
+ document.getElementById('ag').onclick=function(){var p=g.me,c=g.code,cf=g.cfg;stopAll();begin(p,c,cf,false)};
+ document.getElementById('ms').onclick=function(){stopAll();start('mist')};
+ var shown=function(pl){
+  var pod=pl.slice(0,3),h2='';
+  if(pod.length){var ord=[pod[1],pod[0],pod[2]],cls=['p2','p1','p3'],lab=[2,1,3];
+   h2+='<h2>Сынып кестесі</h2><div class="pod">'+ord.map(function(x,i){return x?'<div class="'+cls[i]+'"><div class="nm">'+x.av+' '+esc(x.name)+'</div><div class="nm"><b>'+x.score+'</b></div><div class="st">'+lab[i]+'</div></div>':'<div></div>'}).join('')+'</div>'}
+  h2+='<div class="lb">'+pl.map(function(x,i){return '<div class="lr'+(x.me?' me':'')+'"><b>'+(i+1)+'</b><span class="av" style="font-size:22px">'+x.av+'</span><span class="n">'+esc(x.name)+(x.bot?' <span class="chip">бот</span>':'')+'</span><b>'+x.score+'</b></div>'}).join('')+'</div>';
+  var r=document.getElementById('res');if(r)r.innerHTML=h2};
+ g.ans=g.ids.length;pull(shown);
+ if(cloud()){var n=0;g.poll=setInterval(function(){if(G!==g||++n>40)return clearInterval(g.poll);pull(shown)},3000)}
+}
+
+/* ---------- пернетақта ---------- */
+document.addEventListener('keydown',function(e){
+ if(!(st||G)||/INPUT|SELECT/.test(e.target.tagName))return;
+ var k='12345'.indexOf(e.key);if(k<0)k='abcde'.indexOf(e.key.toLowerCase());
+ var o=app.querySelectorAll('.opt')[k];if(k>=0&&o&&!o.disabled)o.click();
+});
+
+try{if(window.claude&&claude.use)claude.use('tts').then(function(t){TTS=t}).catch(function(){})}catch(e){}
+fetch('questions.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){Q=d;home()}).catch(function(){app.innerHTML='<h1>Сұрақтар жүктелмеді</h1><p class="sub">Бетті жаңартып көр.</p>'});
+window.__netquiz={rng:rng,hash:hash,get G(){return G}};
+})();
+</script>
+</body>
+</html>

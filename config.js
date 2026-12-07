@@ -1,0 +1,1 @@
+window.NETQUIZ={url:"https://ledszmbpiddlxmacyjhe.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlZHN6bWJwaWRkbHhtYWN5amhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MDUxMjcsImV4cCI6MjExMjE4MTEyN30.fOPJL_p6amXBiUvb5TEaDZqBmz2FI9Ai-rQWsGZo44w"};
